@@ -1,0 +1,12 @@
+**/node_modules/
+**/.next/
+**/vendor/
+**/.env
+**/.env.local
+**/.env.production
+!**/.env.example
+**/*.log
+**/error_log
+**/.DS_Store
+kheymah-backend/storage/logs/
+kheymah-backend/public/uploads/

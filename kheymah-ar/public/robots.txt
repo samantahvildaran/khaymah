@@ -1,0 +1,31 @@
+# *
+User-agent: *
+Allow: /
+
+# *
+User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /dashboard
+Disallow: /register
+Disallow: /not-found
+Disallow: /login
+Disallow: /checkout
+Disallow: /after-sales-service
+Disallow: /contact-management
+Disallow: /contactus
+Disallow: /customer-service
+Disallow: /faq
+Disallow: /installation-team
+Disallow: /pre-implementation-advice
+Disallow: /pre-purchase-consultation
+Disallow: /price-estimation
+Disallow: /sales-contact
+Disallow: /supply-cooperation
+
+# Host
+Host: https://kheymah.com
+
+# Sitemaps
+Sitemap: https://kheymah.com/sitemap.xml
+Sitemap: https://kheymah.com/server-sitemap.xml
