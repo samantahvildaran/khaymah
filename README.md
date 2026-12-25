@@ -1,90 +1,92 @@
-# خیمه (Kheymah)
+# Kheymah
 
-فروشگاه و وب‌سایت خیمه با سه فرانت جدا برای فارسی، انگلیسی و عربی، به‌همراه بک‌اند Laravel و پنل مدیریت. فرانت‌ها با Next.js ساخته شده‌اند و از API نسخه `v1` استفاده می‌کنند.
+Kheymah is a store and website with separate Persian, English, and Arabic frontends, plus a Laravel backend and admin panel. The frontends are built with Next.js and use the `v1` API.
 
-## اجزای مخزن
+## Repository parts
 
-| پوشه | نقش | زبان |
+| Folder | Role | Language |
 | --- | --- | --- |
-| `kheymah` | فروشگاه اصلی | فارسی |
-| `kheymah-en` | فروشگاه انگلیسی | انگلیسی |
-| `kheymah-ar` | فروشگاه عربی | عربی |
-| `kheymah-backend` | API، پنل مدیریت و منطق فروشگاه | PHP / Laravel 8 |
+| `kheymah` | Main storefront | Persian |
+| `kheymah-en` | English storefront | English |
+| `kheymah-ar` | Arabic storefront | Arabic |
+| `kheymah-backend` | API, admin panel, and store logic | PHP / Laravel 8 |
 
-پوشه‌های قدیمی `fronts` و `idea2` در این مخزن نیستند.
+Older copies in `fronts` and `idea2` are not included.
 
-## امکانات فروشگاه
+## Storefront features
 
-- صفحه اصلی با اسلایدر، بنر، دسته‌بندی و محصولات
-- فهرست و جزئیات محصول، جستجو، فیلتر و مقایسه
-- سبد خرید، انتخاب روش ارسال و درگاه پرداخت
-- ثبت‌نام و ورود با تأیید پیامکی
-- داشبورد کاربر: حساب، آدرس، سفارش‌ها و فاکتور
-- علاقه‌مندی‌ها
-- وبلاگ، پروژه‌ها و لندینگ‌ها
-- صفحات درباره ما، تماس، سوالات متداول و خدمات فروش
-- نسخه جدا برای زبان‌های فارسی، انگلیسی و عربی
+- Home page with slider, banners, categories, and products
+- Product list and details, search, filters, and comparison
+- Cart, shipping method, and payment gateway
+- Registration and sign-in with SMS confirmation
+- Customer dashboard: account, address, orders, and invoices
+- Favorites
+- Blog, projects, and landing pages
+- About, contact, FAQ, and sales-service pages
+- Separate builds for Persian, English, and Arabic
 
-## امکانات بک‌اند
+## Backend features
 
-- API فروشگاه روی `/api/v1`
-- احراز هویت Sanctum
-- مدیریت محصول، دسته، برند، قیمت و موجودی
-- سفارش، سبد، درگاه و ارسال
-- محتوا: منو، اسلایدر، بنر، برگه، وبلاگ و پروژه
-- پنل مدیریت
-- پیامک کاوه‌نگار و ملی پیامک
-- پشتیبان‌گیری، فایل‌منیجر و ابزارهای مدیریتی لاراول
+- Store API at `/api/v1`
+- Sanctum authentication
+- Product, category, brand, price, and stock management
+- Orders, cart, gateways, and shipping
+- Content: menus, sliders, banners, pages, blog, and projects
+- Admin panel
+- Kavenegar and MeliPayamak SMS
+- Laravel backup, file manager, and admin tools
 
-## پشته فناوری
+## Tech stack
 
-| بخش | فناوری |
+| Layer | Technology |
 | --- | --- |
-| فرانت‌ها | Next.js 15، React 19، TypeScript، Tailwind CSS 4، DaisyUI |
-| بک‌اند | PHP 7.3/8.x، Laravel 8، Sanctum |
-| پایگاه داده | MySQL |
-| ارتباط فرانت | Axios و `NEXT_PUBLIC_API_BASE_URL` |
+| Frontends | Next.js 15, React 19, TypeScript, Tailwind CSS 4, DaisyUI |
+| Backend | PHP 7.3/8.x, Laravel 8, Sanctum |
+| Database | MySQL |
+| Frontend API client | Axios and `NEXT_PUBLIC_API_BASE_URL` |
 
-## پیش‌نیازها
+## Requirements
 
-- Node.js 20 یا جدیدتر
-- PHP 8.0 یا جدیدتر، سازگار با Laravel 8
+- Node.js 20 or newer
+- PHP 8.0 or newer, compatible with Laravel 8
 - Composer
 - MySQL
-- برای پیامک واقعی: حساب کاوه‌نگار یا ملی پیامک
+- A Kavenegar or MeliPayamak account for live SMS
 
-## راه‌اندازی محلی
+## Local setup
 
-### 1. بک‌اند
+### 1. Backend
 
 ```bash
 cd kheymah-backend
-copy .env.example .env
+cp .env.example .env
 composer install
 php artisan key:generate
 ```
 
-در `.env` اتصال دیتابیس، `APP_URL` و کلیدهای پیامک را تنظیم کنید. سپس:
+On Windows, use `copy` instead of `cp`.
+
+Set the database connection, `APP_URL`, and SMS keys in `.env`. Then:
 
 ```bash
 php artisan migrate
 php artisan serve
 ```
 
-API محلی معمولاً روی `http://127.0.0.1:8000/api/v1` در دسترس است. پنل مدیریت از مسیر ادمین همان بک‌اند باز می‌شود.
+The local API is usually available at `http://127.0.0.1:8000/api/v1`. The admin panel is served from the same backend.
 
-### 2. فرانت فارسی
+### 2. Persian storefront
 
 ```bash
 cd kheymah
-copy .env.example .env
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-### 3. فرانت انگلیسی و عربی
+### 3. English and Arabic storefronts
 
-همین مراحل را در `kheymah-en` و `kheymah-ar` تکرار کنید. اگر هر سه را هم‌زمان اجرا می‌کنید، برای هر کدام پورت جدا بگذارید:
+Repeat the same steps in `kheymah-en` and `kheymah-ar`. If all three run at once, give each one a different port:
 
 ```bash
 npm run dev -- -p 3000
@@ -92,74 +94,74 @@ npm run dev -- -p 3001
 npm run dev -- -p 3002
 ```
 
-## متغیرهای محیطی
+## Environment variables
 
-### فرانت‌ها
+### Frontends
 
-| متغیر | کاربرد |
+| Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | آدرس پایه API، مثلاً `http://127.0.0.1:8000/api/v1` |
+| `NEXT_PUBLIC_API_BASE_URL` | API base URL, for example `http://127.0.0.1:8000/api/v1` |
 
-اگر این متغیر تنظیم نشود، فرانت به آدرس پیش‌فرض production یعنی `https://admin.kheymah.com/api/v1` وصل می‌شود.
+If this variable is not set, the frontend falls back to the production URL `https://admin.kheymah.com/api/v1`.
 
-### بک‌اند
+### Backend
 
-| متغیر | کاربرد |
+| Variable | Purpose |
 | --- | --- |
-| `APP_KEY` | کلید رمزنگاری لاراول؛ با `php artisan key:generate` ساخته شود |
-| `APP_URL` | آدرس عمومی بک‌اند |
-| `DB_*` | اتصال MySQL |
-| `ADMIN_ROUTE_PREFIX` | پیشوند مسیر پنل مدیریت |
-| کلیدهای پیامک و کپچا | فقط در `.env` واقعی تنظیم شوند |
+| `APP_KEY` | Laravel encryption key, generated with `php artisan key:generate` |
+| `APP_URL` | Public backend URL |
+| `DB_*` | MySQL connection |
+| `ADMIN_ROUTE_PREFIX` | Admin panel route prefix |
+| SMS and captcha keys | Set only in the real `.env` |
 
-فایل `.env.example` فقط نمونه است. `APP_KEY` داخل آن خالی است و نباید کلید واقعی در مخزن باشد.
+`.env.example` is a sample only. `APP_KEY` is empty there and must not contain a real key in the repository.
 
-## مسیرهای اصلی فروشگاه
+## Main storefront routes
 
-| مسیر | صفحه |
+| Route | Page |
 | --- | --- |
-| `/` | خانه |
-| `/products` | محصولات |
-| `/products/[slug]` | جزئیات محصول |
-| `/categories/[slug]` | دسته محصول |
-| `/checkout` | تسویه حساب |
-| `/login` | ورود |
-| `/register` | ثبت‌نام |
-| `/dashboard/account` | حساب کاربری |
-| `/dashboard/orders` | سفارش‌ها |
-| `/blog` | وبلاگ |
-| `/projects` | پروژه‌ها |
-| `/aboutus` | درباره ما |
-| `/contactus` | تماس با ما |
+| `/` | Home |
+| `/products` | Products |
+| `/products/[slug]` | Product details |
+| `/categories/[slug]` | Product category |
+| `/checkout` | Checkout |
+| `/login` | Sign in |
+| `/register` | Registration |
+| `/dashboard/account` | Account |
+| `/dashboard/orders` | Orders |
+| `/blog` | Blog |
+| `/projects` | Projects |
+| `/aboutus` | About |
+| `/contactus` | Contact |
 
 ## API
 
-نمونه‌ها:
+Examples:
 
-| Method | Path | توضیح |
+| Method | Path | Description |
 | --- | --- | --- |
-| POST | `/api/v1/login` | شروع ورود |
-| POST | `/api/v1/register` | ثبت‌نام |
-| GET | `/api/v1/products` | فهرست محصولات |
-| GET | `/api/v1/products/{slug}` | جزئیات محصول |
-| GET | `/api/v1/cart` | سبد خرید |
-| POST | `/api/v1/orders` | ثبت سفارش |
-| GET | `/api/v1/settings` | تنظیمات فروشگاه |
+| POST | `/api/v1/login` | Start sign-in |
+| POST | `/api/v1/register` | Register |
+| GET | `/api/v1/products` | Product list |
+| GET | `/api/v1/products/{slug}` | Product details |
+| GET | `/api/v1/cart` | Cart |
+| POST | `/api/v1/orders` | Create an order |
+| GET | `/api/v1/settings` | Store settings |
 
-مسیرهای کامل در `kheymah-backend/routes/api/v1.php` هستند.
+The full route list is in `kheymah-backend/routes/api/v1.php`.
 
-## ساخت نسخه Production
+## Production build
 
-فرانت:
+Frontend:
 
 ```bash
 npm run build
 npm run start
 ```
 
-خروجی Next.js به‌صورت `standalone` ساخته می‌شود. بعد از build، `next-sitemap` نقشه سایت را تولید می‌کند.
+The Next.js output is `standalone`. After the build, `next-sitemap` generates the sitemap.
 
-بک‌اند:
+Backend:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -168,9 +170,9 @@ php artisan config:cache
 php artisan route:cache
 ```
 
-Document root باید روی `kheymah-backend/public` باشد.
+The document root must point to `kheymah-backend/public`.
 
-## تست و بررسی
+## Checks
 
 ```bash
 cd kheymah
@@ -178,18 +180,18 @@ npm run lint
 npm run build
 ```
 
-همین کار را برای `kheymah-en` و `kheymah-ar` هم انجام دهید.
+Repeat this for `kheymah-en` and `kheymah-ar`.
 
-برای بک‌اند:
+Backend:
 
 ```bash
 cd kheymah-backend
 php artisan test
 ```
 
-## امنیت
+## Security
 
-- فایل `.env` فرانت و بک‌اند را commit نکنید.
-- `APP_KEY`، رمز دیتابیس، کلید پیامک و کپچا را فقط روی سرور نگه دارید.
-- در production مقدار `APP_DEBUG=false` باشد.
-- مسیر `/api/v1/cache-routes` را در محیط واقعی محدود کنید.
+- Do not commit frontend or backend `.env` files.
+- Keep `APP_KEY`, the database password, SMS keys, and captcha keys on the server only.
+- Set `APP_DEBUG=false` in production.
+- Restrict `/api/v1/cache-routes` in a live environment.
